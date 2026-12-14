@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Tianyu Zhao Research Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="page-style">
+/* Layout: single reading column on a quiet ground; each project pairs a mechanism
+   schematic with its narrative. Palette taken from the fluorescence channels of the
+   author's own imaging — tdTomato lineage label, DAPI, AT1 marker. */
+:root{
+  --bg:#FAF9F7; --surface:#FFFFFF; --surface-2:#F2F0EC;
+  --fg:#16181D; --muted:#61656E; --line:#DFDCD6;
+  --tom:#C7402F; --dapi:#3A54C4; --grn:#1F7A52; --amber:#9A6B12;
+  --shadow:0 1px 2px rgba(22,24,29,.05), 0 8px 24px -12px rgba(22,24,29,.16);
+  --f-display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Inter","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D0F14; --surface:#15181F; --surface-2:#1C202A;
+    --fg:#ECEDF0; --muted:#9BA1AD; --line:#282D38;
+    --tom:#FF7E68; --dapi:#8AA2FF; --grn:#59D29B; --amber:#E0B254;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D0F14; --surface:#15181F; --surface-2:#1C202A;
+  --fg:#ECEDF0; --muted:#9BA1AD; --line:#282D38;
+  --tom:#FF7E68; --dapi:#8AA2FF; --grn:#59D29B; --amber:#E0B254;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding-block:10px}
+nav .brand{font-family:var(--f-display);font-weight:700;font-size:.95rem;letter-spacing:-.01em;margin-right:auto}
+nav a{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:5px 8px;border-radius:5px}
+nav a:hover{color:var(--fg);background:var(--surface-2)}
+a:focus-visible,button:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--tom);outline-offset:2px}
+
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.2rem);padding-bottom:2.4rem;border-bottom:1px solid var(--line)}
+.hero h1{font-family:var(--f-display);font-weight:700;letter-spacing:-.035em;font-size:clamp(2.3rem,7vw,3.7rem);line-height:1.02;margin:0 0 .5rem;text-wrap:balance}
+.hero .deck{font-family:var(--f-display);font-weight:500;color:var(--tom);font-size:clamp(1.05rem,2.6vw,1.3rem);line-height:1.35;margin:0 0 1.2rem;max-width:34ch;text-wrap:balance}
+.hero p.bio{max-width:62ch;color:var(--muted);margin:0 0 1.4rem}
+.hero p.bio strong{color:var(--fg);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem .55rem;align-items:center}
+.meta a,.meta span.pill{font-family:var(--f-mono);font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;color:var(--fg);text-decoration:none;background:var(--surface)}
+.meta a:hover{border-color:var(--tom);color:var(--tom)}
+.meta span.pill{color:var(--muted);background:transparent}
+
+section{padding-block:3rem;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem}
+h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.025em;font-size:clamp(1.5rem,4vw,2rem);line-height:1.12;margin:0 0 1.4rem;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;font-size:1.22rem;line-height:1.25;margin:0 0 .3rem;text-wrap:balance}
+p{margin:0 0 .9rem;max-width:68ch}
+
+.project{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.4rem;margin-bottom:1.5rem;box-shadow:var(--shadow);position:relative}
+.project:last-of-type{margin-bottom:0}
+.project .where{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);margin:0 0 .9rem}
+.fig{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:1rem .8rem .7rem;margin:1.1rem 0;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;max-width:100%;min-width:430px}
+.fig img{display:block;width:100%;height:auto;border-radius:4px}
+.fig figcaption{font-family:var(--f-mono);font-size:.72rem;line-height:1.5;color:var(--muted);margin-top:.7rem;padding-top:.6rem;border-top:1px solid var(--line);max-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1rem;align-items:center}
+.chip{font-family:var(--f-mono);font-size:.71rem;line-height:1.3;border:1px solid var(--line);border-radius:4px;padding:.24rem .5rem;color:var(--muted)}
+.chip.hasimg{cursor:zoom-in;border-style:solid;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--muted)}
+.chip.hasimg:hover,.chip.hasimg:focus-visible{color:var(--fg);border-color:var(--muted)}
+#pop{position:fixed;left:0;top:0;z-index:60;max-width:min(820px,94vw);background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.5rem;opacity:0;pointer-events:none;transition:opacity .12s ease}
+#pop.on{opacity:1}
+#pop img{display:block;margin:0 auto;width:auto;height:auto;max-width:min(800px,92vw);max-height:72vh;border-radius:6px;background:var(--surface-2)}
+#pop .cap{font-family:var(--f-mono);font-size:.68rem;line-height:1.4;color:var(--muted);margin-top:.4rem;text-align:center}
+@media (prefers-reduced-motion:reduce){#pop{transition:none}}
+.chipedit{display:inline-flex;align-items:center;gap:.22rem;border:1px dashed var(--line);border-radius:6px;padding:.12rem .22rem}
+.outcome{margin:1rem 0 0;padding:.75rem .9rem;border-left:3px solid var(--tom);background:var(--surface-2);border-radius:0 6px 6px 0;font-size:.93rem}
+
+.s-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:var(--fg)}
+.s-sub{font-family:"IBM Plex Mono",monospace;font-size:9px;fill:var(--muted)}
+.s-head{font-family:"Space Grotesk",sans-serif;font-size:11.5px;font-weight:600;fill:var(--fg)}
+.s-stroke{stroke:var(--fg);fill:none;stroke-width:1.3}
+.s-line{stroke:var(--line);fill:none;stroke-width:1.2}
+
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.skillcard{border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem;background:var(--surface);min-width:0;position:relative}
+.skillcard h4{font-family:var(--f-display);font-size:.9rem;font-weight:600;margin:0 0 .5rem;letter-spacing:-.01em}
+.skillcard ul{margin:0;padding-left:1.05rem;color:var(--muted);font-size:.88rem;line-height:1.55}
+.skillcard li{margin-bottom:.15rem}
+
+ol.pubs{list-style:none;counter-reset:p;margin:0;padding:0}
+ol.pubs li{counter-increment:p;position:relative;padding:.8rem 0 .8rem 2.4rem;border-top:1px solid var(--line);font-size:.92rem;line-height:1.55}
+ol.pubs li:first-child{border-top:none}
+ol.pubs li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:.95rem;font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+ol.pubs .me{font-weight:600;color:var(--tom)}
+.note{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);margin-top:1rem}
+
+footer{padding-block:2.4rem 6rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:baseline}
+footer p{font-family:var(--f-mono);font-size:.76rem;color:var(--muted);margin:0}
+
+/* ---------- editing ---------- */
+#bar{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:flex-end;max-width:calc(100vw - 28px)}
+#bar button{font-family:var(--f-mono);font-size:.76rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:7px;padding:.45rem .8rem;cursor:pointer;box-shadow:var(--shadow)}
+#bar button.primary{background:var(--tom);border-color:var(--tom);color:#fff}
+#bar button:hover{border-color:var(--tom)}
+#bar #status{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:.45rem .7rem;box-shadow:var(--shadow);max-width:min(360px,70vw)}
+#hint{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:39;font-family:var(--f-mono);font-size:.7rem;line-height:1.5;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:.5rem .7rem;box-shadow:var(--shadow);max-width:min(330px,60vw)}
+body.ed [data-edit]{outline:1px dashed var(--line);outline-offset:3px;border-radius:2px;white-space:pre-wrap;min-height:1.1em}
+body.ed [data-edit]:hover{outline-color:var(--muted)}
+body.ed [data-edit]:focus{outline:2px solid var(--tom)}
+body.ed .fig svg{opacity:.55}
+.tool{font-family:var(--f-mono);font-size:.68rem;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:4px;padding:.18rem .42rem;cursor:pointer;line-height:1.3}
+.tool:hover{border-color:var(--tom);color:var(--tom)}
+.tool.x{padding:.1rem .34rem}
+.tools{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.6rem}
+.cardtools{position:absolute;top:.5rem;right:.5rem;display:flex;gap:.3rem}
+.liwrap{display:flex;gap:.4rem;align-items:flex-start}
+.liwrap > [data-edit]{flex:1;min-width:0}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){
+  .project{padding:1.1rem .9rem}
+  nav .brand{width:100%;margin-bottom:2px}
+  #hint{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="page-state">{
+ "brand": "Tianyu Zhao, PhD",
+ "nav": [
+  "Research",
+  "Methods",
+  "Publications",
+  "Contact"
+ ],
+ "name": "Tianyu Zhao",
+ "deck": "Alveolar epithelial cell state, tissue repair and lung tumorigenesis.",
+ "bio": "Postdoctoral researcher in the **Attardi laboratory** at Stanford University School of Medicine. My work addresses how alveolar epithelial cell states govern tissue repair after lung injury, and how the same programs are engaged during lung tumorigenesis. Two arms run in parallel: alveolar regeneration following acute injury, and transitional cell behavior within Kras-driven lung adenocarcinoma. Earlier work at Peking University concerned innate immune regulation in ageing and nutrient sensing by mTORC1.",
+ "email": "tianyu.aa.zhao@gmail.com",
+ "linkedin": "https://www.linkedin.com/in/tianyu-zhao-9170a8374/",
+ "scholar": "https://scholar.google.com/citations?user=UL66VZAAAAAJ&hl=en",
+ "pills": [],
+ "researchEyebrow": "RESEARCH",
+ "researchHeading": "",
+ "projects": [
+  {
+   "title": "p53 control of alveolar transitional cell fate in injury repair and lung adenocarcinoma",
+   "where": "Stanford University · Attardi Lab · 2024 to present",
+   "parasTop": [
+    "Regeneration of the alveolar gas-exchange surface after injury requires AT2 cells to give rise to AT1 cells. The conversion proceeds through a transient, highly plastic intermediate marked by CLDN4, commonly termed the transitional cell state (Choi et al. 2020; Kobayashi et al. 2020; Strunz et al. 2020). The same state accumulates in pulmonary fibrosis and in lung adenocarcinoma, which makes the control of its exit a question about disease rather than about development alone.",
+    "The state has been difficult to interrogate directly: it is defined by transcriptional identity rather than by lineage, and it arises only transiently after injury. I generated a **Cldn4-CreER** driver that labels transitional cells as they emerge and, in the same animals, permits conditional deletion of a gene of interest restricted to that compartment."
+   ],
+   "fig": {
+    "type": "image",
+    "url": "assets/fig-transitional-cell-system.png",
+    "id": "fig-transitional-cell-system.png",
+    "was": "transitional"
+   },
+   "caption": "Establishing a system to study p53 action in transitional cells.",
+   "parasBottom": [
+    "The system allows the cell-autonomous requirement for p53 to be tested directly. Tamoxifen administration timed to the emergence of transitional cells deletes p53 within that compartment alone. Outcomes are assessed by multiplex immunofluorescence and blinded histopathology at injury and resolution phases, and by single-cell RNA sequencing of FACS-purified lineage-traced epithelium together with surrounding microenvironmental cells. Sampling at two post-injury timepoints allows differentiation order to be established from real time rather than inferred computationally.",
+    "Because deletion is confined to the epithelium, the stromal and immune compartments retain wild-type p53. This permits the reciprocal question to be addressed: how a perturbation restricted to one compartment is transmitted to the surrounding tissue. Fibroblast subsets, collagen deposition and immune cell infiltration are examined across injury and resolution phases, with ligand–receptor analysis used to nominate candidate mediators.",
+    "A parallel arm examines the function of p53 in transitional cells during tumorigenesis. In a dual-recombinase model, Flp recombinase initiates Kras-G12D tumors and tamoxifen subsequently deletes p53 only in transitional cells arising within established lesions; CosMx spatial transcriptomic profiling is in preparation."
+   ],
+   "outcome": "**Significance.** Transitional cells accumulate in pulmonary fibrosis and in lung adenocarcinoma. Establishing whether exit from this state is governed cell-autonomously, and whether a perturbation confined to a small epithelial compartment is sufficient to remodel the surrounding tissue, would define a point of intervention earlier in disease than the fibrotic endpoint.",
+   "parasEnd": [],
+   "chips": [
+    {
+     "t": "multi-allele GEMM design"
+    },
+    {
+     "t": "BHT alveolar injury model"
+    },
+    {
+     "t": "FACS of primary lung epithelium",
+     "img": "assets/facs-of-primary-lung-epithelium.png"
+    },
+    {
+     "t": "3D alveolar organoid culture"
+    },
+    {
+     "t": "single-cell RNA-seq",
+     "img": "assets/single-cell-rna-seq.png"
+    },
+    {
+     "t": "trajectory & fate probability",
+     "img": "assets/trajectory-fate-probability.png"
+    },
+    {
+     "t": "multiplex immunofluorescence",
+     "img": "assets/multiplex-immunofluorescence.png"
+    },
+    {
+     "t": "Kras-G12D LUAD models",
+     "img": "assets/kras-g12d-luad-models.png"
+    },
+    {
+     "t": "CosMx spatial transcriptomics (in preparation)"
+    },
+    {
+     "t": "lung histopathology",
+     "img": "assets/lung-histopathology.png"
+    }
+   ]
+  },
+  {
+   "title": "Macrophage ER stress as a driver of inflammaging",
+   "where": "Peking University · Liu Lab · Molecular Cell, accepted Dec 2026",
+   "parasTop": [
+    "Chronic low-grade inflammation is a defining feature of ageing, and intervention has generally been directed at individual elevated cytokines. We examined the upstream regulation instead. Macrophages from aged mice sustain constitutive activation of the ATF6 branch of the unfolded protein response, and ATF6 directly induces *Stat1* transcription. This connects the age-associated decline in protein folding capacity to interferon-stimulated gene expression and to the elevated cytokine output characteristic of inflammaging."
+   ],
+   "fig": {
+    "type": "image",
+    "url": "assets/fig-atf6-inflammaging.png",
+    "id": "fig-atf6-inflammaging.png",
+    "was": "atf6"
+   },
+   "caption": "",
+   "parasBottom": [],
+   "outcome": "Pharmacological ATF6 inhibition in aged mice reversed the inflammatory gene expression program, restored resilience to bacterial infection and improved physical function, identifying ATF6 as a tractable upstream node in ageing biology.",
+   "parasEnd": [],
+   "chips": [
+    {
+     "t": "primary immune cell isolation",
+     "img": "assets/primary-immune-cell-isolation.png"
+    },
+    {
+     "t": "multi-dimensional flow cytometry",
+     "img": "assets/multi-dimensional-flow-cytometry.png"
+    },
+    {
+     "t": "small molecule pharmacology",
+     "img": "assets/small-molecule-pharmacology.png"
+    },
+    {
+     "t": "in vivo infection & survival studies",
+     "img": "assets/in-vivo-infection-survival-studies.png"
+    },
+    {
+     "t": "bulk RNA-seq",
+     "img": "assets/bulk-rna-seq.png"
+    },
+    {
+     "t": "dual-luciferase reporters",
+     "img": "assets/dual-luciferase-reporters.png"
+    },
+    {
+     "t": "ELISA",
+     "img": "assets/elisa.png"
+    },
+    {
+     "t": "Macrophage adoptive transfer",
+     "img": "assets/macrophage-adoptive-transfer.png"
+    }
+   ]
+  },
+  {
+   "title": "VWCE regulation of amino-acid sensing by mTORC1",
+   "where": "Peking University · Liu lab · Nature Communications, 2023",
+   "parasTop": [
+    "mTORC1 integrates amino acid availability at the lysosomal surface to set the balance between anabolic and catabolic metabolism. Interactome analysis identified VWCE, a previously uncharacterized protein, as a component of this circuit. Knockdown of VWCE sustains mTORC1 activity under amino acid withdrawal."
+   ],
+   "fig": {
+    "type": "image",
+    "url": "assets/fig-vwce-mtorc1.png",
+    "id": "fig-vwce-mtorc1.png",
+    "was": "vwce"
+   },
+   "caption": "",
+   "parasBottom": [],
+   "outcome": "Reduced VWCE expression is associated with prostate cancer, and restoring VWCE suppresses tumor development, identifying the regulator itself as a candidate target.",
+   "parasEnd": [],
+   "chips": [
+    {
+     "t": "interactome mining",
+     "img": "assets/interactome-mining.png"
+    },
+    {
+     "t": "immunoprecipitation",
+     "img": "assets/immunoprecipitation.png"
+    },
+    {
+     "t": "confocal imaging",
+     "img": "assets/confocal-imaging.png"
+    },
+    {
+     "t": "CRISPR/Cas9 genome editing",
+     "img": "assets/crispr-cas9-genome-editing.png"
+    },
+    {
+     "t": "lysosomal biochemistry",
+     "img": "assets/lysosomal-biochemistry.png"
+    },
+    {
+     "t": "shRNA / siRNA knockdown",
+     "img": "assets/shrna-sirna-knockdown.png"
+    },
+    {
+     "t": "cell transfection",
+     "img": "assets/cell-transfection.png"
+    },
+    {
+     "t": "xenograft tumour growth",
+     "img": "assets/xenograft-tumour-growth.png"
+    },
+    {
+     "t": "protein purification",
+     "img": "assets/protein-purification.png"
+    },
+    {
+     "t": "size-exclusion chromatography",
+     "img": "assets/size-exclusion-chromatography.png"
+    },
+    {
+     "t": "RT-qPCR"
+    },
+    {
+     "t": "cell-line culture"
+    }
+   ]
+  },
+  {
+   "title": "Comparative immunology in aquatic animals",
+   "where": "East China Normal University · Yang lab · 2015 to 2019",
+   "parasTop": [
+    "Undergraduate research spanning innate and adaptive immunity in two systems. In invertebrates I characterized pattern-recognition receptors: a galactoside-binding lectin and a peptidoglycan-recognition protein mediating opsonization in the razor clam *Solen grandis*, and a scavenger receptor functioning as a co-receptor in Toll-like receptor signaling in *Octopus ocellatus*. In teleost fish I examined the regulation of lymphocyte activation in Nile tilapia by c-Raf, H-Ras, IκBα–NF-κB and the S6K1–S6 axis.",
+    "This work contributed to seven peer-reviewed publications, one as first author."
+   ],
+   "fig": null,
+   "caption": "",
+   "parasBottom": [],
+   "outcome": "",
+   "parasEnd": [],
+   "chips": [
+    {
+     "t": "pattern-recognition receptors"
+    },
+    {
+     "t": "TLR–NF-κB signalling"
+    },
+    {
+     "t": "lymphocyte activation assays"
+    }
+   ]
+  }
+ ],
+ "methodsEyebrow": "METHODS",
+ "methodsHeading": "Experimental and analytical methods",
+ "methods": [
+  {
+   "title": "Lung biology & tissue repair",
+   "items": [
+    "BHT-induced alveolar injury",
+    "3D alveolar organoid culture",
+    "AT1 / AT2 and transitional cell biology",
+    "In vivo lineage tracing",
+    "Fibrotic remodeling and collagen volume quantification",
+    "Lung histopathology (H&E) and multiplex immunofluorescence"
+   ]
+  },
+  {
+   "title": "In vivo models & pharmacology",
+   "items": [
+    "Multi-allele GEMM design and generation",
+    "Cre-loxP and Flp-FRT dual-recombinase systems",
+    "Tamoxifen-inducible genetics",
+    "Kras-G12D lung adenocarcinoma models",
+    "Xenograft tumor growth",
+    "Listeria monocytogenes infection",
+    "Small-molecule pharmacology"
+   ]
+  },
+  {
+   "title": "Immunology & flow cytometry",
+   "items": [
+    "Multidimensional flow cytometry; BD FACSAria operation",
+    "Primary immune cell isolation (lung, peritoneum, bone marrow, liver, spleen, brain)",
+    "Lung injury and tumor microenvironment profiling",
+    "Macrophage and BMDM culture; T-cell activation",
+    "ELISA"
+   ]
+  },
+  {
+   "title": "Molecular & cellular biochemistry",
+   "items": [
+    "CRISPR/Cas9 genome editing",
+    "Lentiviral shRNA and siRNA knockdown; cell transfection",
+    "Immunoprecipitation and interactome analysis",
+    "Protein purification and size-exclusion analysis",
+    "Thermal proteome profiling",
+    "Western blotting; RT-qPCR; cell-line culture",
+    "In vitro binding assays; MST; ITC"
+   ]
+  },
+  {
+   "title": "Genomics & data analysis",
+   "items": [
+    "scRNA-seq study design and analysis (AI agent assisted)",
+    "Clustering, trajectory inference and cell-fate probability modeling",
+    "Pathway enrichment",
+    "Transcription factor activity analysis (SCENIC / ChEA)",
+    "Ligand–receptor analysis",
+    "Spatial transcriptomics (CosMx; in preparation)"
+   ]
+  }
+ ],
+ "pubsEyebrow": "PUBLICATIONS",
+ "pubsHeading": "Publications",
+ "pubs": [
+  "Guan J, @@Zhao T@@ (equal contribution), He Z, Jiang Y, Liu Y. ATF6-STAT1-mediated macrophage ER stress is a targetable driver of inflammaging and infection vulnerability. *Molecular Cell*, accepted Dec 2026.",
+  "@@Zhao T@@, Guan Y, Xu C, Wang D, Guan J, Liu Y. VWCE modulates amino acid-dependent mTOR signaling and coordinates with KICSTOR to recruit GATOR1 to the lysosomes. *Nature Communications* 14, 8464 (2023).",
+  "@@Zhao T@@, Wei X, Yang J, Wang S, Zhang Y. Galactoside-binding lectin in *Solen grandis* as a pattern recognition receptor mediating opsonization. *Fish & Shellfish Immunology* 82, 183–189 (2018).",
+  "Wang M, Bieging-Rolett KT, Kaiser AM, … @@Zhao T@@, Raj N, … Flores ER, Attardi LD. p53 drives lung cancer regression through a TSC2/TFEB-dependent senescence program. *Cancer Discovery* 16(2), 391–411 (2026).",
+  "Guan Y, @@Zhao T@@, He Z, Xu C, Liu Y. A site-specific O-GlcNAc switch in AMBRA1 regulates AKT signaling. *PNAS*, under revision.",
+  "Ma C, Xue T, Peng Q, Zhang J, Guan J, Ding W, Li Y, Xia P, Zhou L, @@Zhao T@@, et al. A novel N6-deoxyadenine methyltransferase METL-9 modulates *C. elegans* immunity via dichotomous mechanisms. *Cell Research* 33, 628–639 (2023).",
+  "Li C, Yu J, Ai K, Li H, Zhang Y, @@Zhao T@@, Wei X, Yang J. IκBα phosphorylation and associated NF-κB activation are essential events in lymphocyte activation, proliferation and anti-bacterial adaptive immune response of Nile tilapia. *Developmental & Comparative Immunology* 103, 103526 (2020).",
+  "Li K, Shen X, Qiu H, @@Zhao T@@, Ai K, Li C, Zhang Y, Li K, Duan M, Wei X, Yang J. S6K1/S6 axis-regulated lymphocyte activation is important for adaptive immune response of Nile tilapia. *Fish & Shellfish Immunology* 106, 1120–1130 (2020).",
+  "Wei X, @@Zhao T@@, Zhang Y, Ai K, Li H, Yang J. Involvement of H-Ras in the adaptive immunity of Nile tilapia by regulating lymphocyte activation. *Fish & Shellfish Immunology* 89, 281–289 (2019).",
+  "Wei X, @@Zhao T@@, Ai K, Zhang Y, Li H, Yang J. c-Raf participates in adaptive immune response of Nile tilapia via regulating lymphocyte activation. *Fish & Shellfish Immunology* 86, 507–515 (2019).",
+  "Wei X, @@Zhao T@@, Ai K, Li H, Jiang X, Li C, Wang Q, Yang J, Zhang R, Yang J. Role of scavenger receptor from *Octopus ocellatus* as a co-receptor of Toll-like receptor in initiation of TLR-NF-κB signaling during anti-bacterial response. *Developmental & Comparative Immunology* 84, 14–27 (2018).",
+  "Wei X, Yang D, Li H, @@Zhao T@@, Jiang H, Liu X, Yang J. Peptidoglycan recognition protein of *Solen grandis* (SgPGRP-S1) mediates immune recognition and bacteria clearance. *Fish & Shellfish Immunology* 73, 30–36 (2018)."
+ ],
+ "pubsNote": "First or co-first authorship marked in red. Also listed on Google Scholar.",
+ "contactEyebrow": "CONTACT",
+ "contactHeading": "Contact",
+ "contactPara": "I am seeking a research scientist position in which mechanistic lung and inflammation biology is applied to therapeutic target discovery, with access to the modalities and translational infrastructure required to test candidate interventions.",
+ "footerLeft": "Tianyu Zhao, PhD · Palo Alto, California",
+ "footerRight": "Schematics drawn for this page."
+}</script>
+<script id="app-script">
+(function () {
+  "use strict";
+
+  var HEADBITS = '<title>Tianyu Zhao Research Portfolio</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">\n';
+
+  var RESET = ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+
+  var DIAGRAMS = {};
+
+  DIAGRAMS.transitional = '<svg viewBox="0 0 760 300" role="img" aria-label="Alveolar repair: AT2 cells pass through a CLDN4-positive transitional state before becoming AT1 cells. With p53 intact the transitional cells exit into AT1 and the niche resolves. Without p53 they stall, lose lineage identity, fibroblasts expand and neutrophils persist.">\
+<text class="s-head" x="8" y="16">Alveolar repair after injury</text>\
+<line class="s-line" x1="8" y1="26" x2="752" y2="26"/>\
+<text class="s-sub" x="8" y="76">epithelium</text><text class="s-sub" x="8" y="90">intact p53</text>\
+<text class="s-sub" x="8" y="206">epithelium</text><text class="s-sub" x="8" y="220">p53 deleted</text>\
+<line class="s-line" x1="8" y1="150" x2="752" y2="150" stroke-dasharray="3 4"/>\
+<circle cx="130" cy="82" r="19" fill="none" stroke="var(--fg)" stroke-width="1.4"/><circle cx="130" cy="82" r="5" fill="var(--dapi)"/>\
+<text class="s-label" x="130" y="118" text-anchor="middle">AT2</text>\
+<path class="s-stroke" d="M154 82 H 206" marker-end="url(#ah)"/><text class="s-sub" x="180" y="73" text-anchor="middle">injury</text>\
+<ellipse cx="258" cy="82" rx="30" ry="15" fill="none" stroke="var(--tom)" stroke-width="1.8"/><circle cx="258" cy="82" r="5" fill="var(--dapi)"/>\
+<text class="s-label" x="258" y="118" text-anchor="middle" fill="var(--tom)">transitional</text>\
+<text class="s-sub" x="258" y="131" text-anchor="middle">CLDN4+ &#183; tdTomato+</text>\
+<path class="s-stroke" d="M292 82 H 352" marker-end="url(#ah)"/>\
+<rect x="300" y="52" width="44" height="18" rx="4" fill="var(--surface)" stroke="var(--grn)" stroke-width="1.3"/>\
+<text class="s-label" x="322" y="65" text-anchor="middle" fill="var(--grn)">p53</text>\
+<path d="M322 70 V 79" stroke="var(--grn)" stroke-width="1.3" fill="none" marker-end="url(#ahg)"/>\
+<path d="M360 82 q 42 -16 84 0 q -42 16 -84 0 z" fill="none" stroke="var(--grn)" stroke-width="1.8"/><circle cx="402" cy="82" r="4.5" fill="var(--dapi)"/>\
+<text class="s-label" x="402" y="118" text-anchor="middle" fill="var(--grn)">AT1</text>\
+<text class="s-sub" x="402" y="131" text-anchor="middle">gas exchange restored</text>\
+<line class="s-line" x1="480" y1="44" x2="480" y2="136"/><text class="s-sub" x="496" y="62">niche</text>\
+<path class="s-stroke" d="M500 84 q 14 -12 28 0 q -14 12 -28 0 z" stroke="var(--muted)"/>\
+<text class="s-label" x="540" y="88">fibroblasts return to baseline</text>\
+<circle cx="514" cy="112" r="6" fill="none" stroke="var(--muted)" stroke-width="1.2"/>\
+<text class="s-label" x="540" y="116">inflammation resolves</text>\
+<circle cx="130" cy="212" r="19" fill="none" stroke="var(--fg)" stroke-width="1.4"/><circle cx="130" cy="212" r="5" fill="var(--dapi)"/>\
+<text class="s-label" x="130" y="248" text-anchor="middle">AT2</text>\
+<path class="s-stroke" d="M154 212 H 206" marker-end="url(#ah)"/><text class="s-sub" x="180" y="203" text-anchor="middle">injury</text>\
+<ellipse cx="252" cy="200" rx="28" ry="13" fill="none" stroke="var(--tom)" stroke-width="1.8"/>\
+<ellipse cx="266" cy="218" rx="28" ry="13" fill="none" stroke="var(--tom)" stroke-width="1.8" opacity=".75"/>\
+<ellipse cx="246" cy="230" rx="24" ry="11" fill="none" stroke="var(--tom)" stroke-width="1.8" opacity=".5"/>\
+<text class="s-label" x="258" y="258" text-anchor="middle" fill="var(--tom)">accumulate</text>\
+<text class="s-sub" x="258" y="271" text-anchor="middle">lineage identity blurred</text>\
+<path class="s-stroke" d="M300 212 H 344" stroke-dasharray="4 4" opacity=".6"/>\
+<g stroke="var(--tom)" stroke-width="2.2" stroke-linecap="round"><line x1="348" y1="204" x2="362" y2="220"/><line x1="362" y1="204" x2="348" y2="220"/></g>\
+<rect x="300" y="178" width="44" height="18" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1.3" stroke-dasharray="3 3"/>\
+<text class="s-label" x="322" y="191" text-anchor="middle" fill="var(--muted)">no p53</text>\
+<path d="M376 212 q 36 -13 72 0 q -36 13 -72 0 z" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/>\
+<text class="s-label" x="412" y="248" text-anchor="middle" fill="var(--muted)">fewer AT1</text>\
+<line class="s-line" x1="480" y1="174" x2="480" y2="266"/>\
+<text class="s-sub" x="496" y="192">niche &#8212; still genetically normal</text>\
+<path class="s-stroke" d="M500 214 q 14 -12 28 0 q -14 12 -28 0 z" stroke="var(--amber)"/>\
+<path class="s-stroke" d="M500 214 q 14 12 28 0" stroke="var(--amber)" opacity=".5"/>\
+<text class="s-label" x="540" y="218" fill="var(--amber)">fibroblasts expand, turn fibrotic</text>\
+<circle cx="510" cy="242" r="5" fill="none" stroke="var(--amber)" stroke-width="1.2"/>\
+<circle cx="521" cy="246" r="5" fill="none" stroke="var(--amber)" stroke-width="1.2"/>\
+<text class="s-label" x="540" y="246" fill="var(--amber)">neutrophils persist</text>\
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--fg)"/></marker>\
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--grn)"/></marker></defs></svg>';
+
+  DIAGRAMS.atf6 = '<svg viewBox="0 0 760 240" role="img" aria-label="In aged macrophages, chronic ER stress keeps ATF6 active; ATF6 induces Stat1 transcription, driving interferon-stimulated genes and cytokine secretion. Inhibiting ATF6 reverses the program and restores resistance to infection.">\
+<text class="s-head" x="8" y="16">Proteostasis decline to inflammatory output</text>\
+<line class="s-line" x1="8" y1="26" x2="752" y2="26"/>\
+<path d="M40 150 q -12 -62 48 -78 q 30 -40 74 -18 q 46 -26 70 14 q 48 8 40 60 q 10 44 -40 56 q -34 30 -74 10 q -44 20 -72 -14 q -46 -4 -46 -30 z" fill="none" stroke="var(--line)" stroke-width="1.6"/>\
+<text class="s-sub" x="52" y="206">aged macrophage</text>\
+<path d="M72 108 q 20 -16 40 0 q 20 16 40 0" fill="none" stroke="var(--amber)" stroke-width="1.6"/>\
+<path d="M72 122 q 20 -16 40 0 q 20 16 40 0" fill="none" stroke="var(--amber)" stroke-width="1.6"/>\
+<text class="s-label" x="112" y="92" text-anchor="middle" fill="var(--amber)">ER stress</text>\
+<text class="s-sub" x="112" y="146" text-anchor="middle">sustained, not transient</text>\
+<path class="s-stroke" d="M160 115 H 198" marker-end="url(#ah2)"/>\
+<rect x="202" y="102" width="52" height="24" rx="5" fill="var(--surface)" stroke="var(--tom)" stroke-width="1.6"/>\
+<text class="s-label" x="228" y="118" text-anchor="middle" fill="var(--tom)">ATF6</text>\
+<ellipse cx="352" cy="114" rx="62" ry="44" fill="none" stroke="var(--dapi)" stroke-width="1.6"/>\
+<text class="s-sub" x="352" y="68" text-anchor="middle" fill="var(--dapi)">nucleus</text>\
+<path class="s-stroke" d="M258 114 H 288" marker-end="url(#ah2)"/>\
+<text class="s-label" x="352" y="110" text-anchor="middle">Stat1</text>\
+<text class="s-sub" x="352" y="126" text-anchor="middle">direct induction</text>\
+<path class="s-stroke" d="M416 114 H 452" marker-end="url(#ah2)"/>\
+<rect x="456" y="100" width="58" height="26" rx="5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/>\
+<text class="s-label" x="485" y="117" text-anchor="middle">STAT1</text>\
+<path class="s-stroke" d="M518 114 H 556" marker-end="url(#ah2)"/>\
+<text class="s-label" x="562" y="106">interferon-stimulated genes</text>\
+<text class="s-label" x="562" y="124">excess cytokine secretion</text>\
+<circle cx="700" cy="150" r="3.5" fill="var(--tom)"/><circle cx="716" cy="162" r="3.5" fill="var(--tom)"/><circle cx="688" cy="168" r="3.5" fill="var(--tom)"/>\
+<line class="s-line" x1="8" y1="196" x2="752" y2="196"/>\
+<text class="s-sub" x="8" y="216">intervention</text>\
+<rect x="92" y="204" width="118" height="22" rx="5" fill="var(--surface)" stroke="var(--grn)" stroke-width="1.4"/>\
+<text class="s-label" x="151" y="219" text-anchor="middle" fill="var(--grn)">ATF6 inhibition</text>\
+<path d="M214 215 H 246" stroke="var(--grn)" stroke-width="1.4" fill="none" marker-end="url(#ah3)"/>\
+<text class="s-label" x="252" y="219" fill="var(--grn)">inflammatory program reverses &#183; resistance to infection restored &#183; physical function improves</text>\
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--fg)"/></marker>\
+<marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--grn)"/></marker></defs></svg>';
+
+  DIAGRAMS.vwce = '<svg viewBox="0 0 760 230" role="img" aria-label="At the lysosomal surface, VWCE works with the KICSTOR complex to recruit GATOR1, which inhibits the Rag GTPases and restrains mTORC1 when amino acids are scarce. Loss of VWCE leaves mTORC1 active.">\
+<text class="s-head" x="8" y="16">Lysosomal surface &#183; amino acid sensing</text>\
+<line class="s-line" x1="8" y1="26" x2="752" y2="26"/>\
+<circle cx="170" cy="130" r="72" fill="none" stroke="var(--line)" stroke-width="1.8"/>\
+<circle cx="170" cy="130" r="60" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/>\
+<text class="s-sub" x="170" y="134" text-anchor="middle">lysosome</text>\
+<path class="s-stroke" d="M54 68 L 108 96" marker-end="url(#ah4)"/>\
+<text class="s-label" x="20" y="60">amino acids</text>\
+<rect x="196" y="74" width="60" height="22" rx="5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.3"/>\
+<text class="s-label" x="226" y="89" text-anchor="middle">KICSTOR</text>\
+<rect x="196" y="100" width="60" height="22" rx="5" fill="var(--surface)" stroke="var(--tom)" stroke-width="1.7"/>\
+<text class="s-label" x="226" y="115" text-anchor="middle" fill="var(--tom)">VWCE</text>\
+<path class="s-stroke" d="M232 74 V 60 H 300" marker-end="url(#ah4)"/>\
+<path class="s-stroke" d="M250 111 H 282 V 66" stroke="var(--tom)"/>\
+<text class="s-sub" x="262" y="48">recruit</text>\
+<rect x="304" y="48" width="64" height="24" rx="5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/>\
+<text class="s-label" x="336" y="64" text-anchor="middle">GATOR1</text>\
+<path class="s-stroke" d="M336 72 V 102"/>\
+<line x1="322" y1="104" x2="350" y2="104" stroke="var(--fg)" stroke-width="2"/>\
+<rect x="300" y="110" width="72" height="24" rx="5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.3"/>\
+<text class="s-label" x="336" y="126" text-anchor="middle">Rag GTPases</text>\
+<path class="s-stroke" d="M372 122 H 412" marker-end="url(#ah4)"/>\
+<rect x="416" y="108" width="72" height="28" rx="5" fill="var(--surface)" stroke="var(--grn)" stroke-width="1.7"/>\
+<text class="s-label" x="452" y="126" text-anchor="middle" fill="var(--grn)">mTORC1</text>\
+<path class="s-stroke" d="M492 122 H 528" marker-end="url(#ah4)"/>\
+<text class="s-label" x="534" y="114">growth &amp; protein synthesis</text>\
+<text class="s-label" x="534" y="132">autophagy restrained</text>\
+<line class="s-line" x1="8" y1="176" x2="752" y2="176"/>\
+<text class="s-sub" x="8" y="196">loss of function</text>\
+<rect x="112" y="184" width="104" height="22" rx="5" fill="var(--surface)" stroke="var(--tom)" stroke-width="1.4" stroke-dasharray="3 3"/>\
+<text class="s-label" x="164" y="199" text-anchor="middle" fill="var(--tom)">VWCE knockdown</text>\
+<path d="M220 195 H 252" stroke="var(--tom)" stroke-width="1.4" fill="none" marker-end="url(#ah5)"/>\
+<text class="s-label" x="258" y="199">mTORC1 stays active without amino acids &#183; VWCE is reduced in prostate cancer, and restoring it suppresses growth</text>\
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--fg)"/></marker>\
+<marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--tom)"/></marker></defs></svg>';
+
+  // ---------- state ----------
+  var state = JSON.parse(document.getElementById("page-state").textContent);
+
+  // chips are {t, img?}; tolerate older string form and drop its legacy "!" marker
+  (function normalizeChips() {
+    var i, j, cs;
+    for (i = 0; i < (state.projects || []).length; i++) {
+      cs = state.projects[i].chips || [];
+      for (j = 0; j < cs.length; j++) {
+        if (typeof cs[j] === "string") cs[j] = { t: cs[j].replace(/^!/, "") };
+        else if (cs[j] && typeof cs[j].t === "string") cs[j].t = cs[j].t.replace(/^!/, "");
+      }
+      state.projects[i].chips = cs;
+    }
+  })();
+
+  var EDIT = false;
+  var canWrite = false;
+  var hasAssets = false;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  // tiny markup: **bold**  *italic*  @@accent@@
+  function mk(s) {
+    return esc(s)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/@@([^@]+)@@/g, '<span class="me">$1</span>')
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  }
+  function getAt(o, p) {
+    var ks = p.split("."), v = o, i;
+    for (i = 0; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function setAt(o, p, val) {
+    var ks = p.split("."), last = ks.pop(), t = o, i;
+    for (i = 0; i < ks.length; i++) t = t[ks[i]];
+    t[last] = val;
+  }
+  function delAt(o, p) {
+    var ks = p.split("."), last = ks.pop(), t = o, i;
+    for (i = 0; i < ks.length; i++) t = t[ks[i]];
+    if (Array.isArray(t)) t.splice(+last, 1); else delete t[last];
+  }
+
+  function fld(path, tag, cls) {
+    var raw = getAt(state, path);
+    if (raw == null) raw = "";
+    var open = "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' data-edit="' + path + '"' +
+      (EDIT ? ' contenteditable="true" spellcheck="false"' : "") + ">";
+    return open + (EDIT ? esc(raw) : mk(raw)) + "</" + tag + ">";
+  }
+  function btn(attr, label, cls) {
+    return '<button type="button" class="tool' + (cls ? " " + cls : "") + '" ' + attr + ">" + esc(label) + "</button>";
+  }
+  function addBtn(path, label) { return btn('data-add="' + path + '"', label || "+ add"); }
+  function delBtn(path) { return btn('data-del="' + path + '"', "×", "x"); }
+
+  // ---------- render ----------
+  function paraList(base, arr) {
+    var out = "", i;
+    for (i = 0; i < arr.length; i++) {
+      if (EDIT) out += '<div class="liwrap">' + fld(base + "." + i, "p") + delBtn(base + "." + i) + "</div>";
+      else out += fld(base + "." + i, "p");
+    }
+    if (EDIT) out += '<div class="tools">' + addBtn(base, "+ paragraph") + "</div>";
+    return out;
+  }
+
+  function figure(pi) {
+    var p = state.projects[pi], f = p.fig, inner = "", tools = "";
+    if (f && f.type === "image") inner = '<img src="' + esc(f.url) + '" alt="' + esc(p.title) + '">';
+    else if (f && f.type === "diagram") inner = DIAGRAMS[f.id] || "";
+    if (EDIT) {
+      tools = '<div class="tools">';
+      if (hasAssets) tools += btn('data-img="' + pi + '"', f ? "Replace with image" : "Upload image");
+      if (f && f.type === "image" && f.was) tools += btn('data-diagram="' + pi + '"', "Restore diagram");
+      if (f) tools += btn('data-nofig="' + pi + '"', "Remove figure");
+      tools += "</div>";
+    }
+    if (!f && !EDIT) return "";
+    return '<figure class="fig">' + inner + fld("projects." + pi + ".caption", "figcaption") + tools + "</figure>";
+  }
+
+  function chips(pi) {
+    var arr = state.projects[pi].chips, out = '<div class="chips">', i, c, img;
+    for (i = 0; i < arr.length; i++) {
+      c = arr[i];
+      img = c.img || "";
+      if (EDIT) {
+        out += '<span class="chipedit">'
+          + '<span class="chip" data-edit="projects.' + pi + ".chips." + i + '.t" contenteditable="true" spellcheck="false">' + esc(c.t || "") + "</span>"
+          + btn('data-chipimg="' + pi + "." + i + '"', img ? "change image" : "+ image")
+          + (img ? btn('data-chipnoimg="' + pi + "." + i + '"', "× img", "x") : "")
+          + delBtn("projects." + pi + ".chips." + i)
+          + "</span>";
+      } else {
+        out += '<span class="chip' + (img ? " hasimg" : "") + '"'
+          + (img ? ' data-img="' + esc(img) + '" tabindex="0"' : "")
+          + ">" + esc(c.t || "") + "</span>";
+      }
+    }
+    if (EDIT) out += addBtn("projects." + pi + ".chips", "+ technique");
+    return out + "</div>";
+  }
+
+  function project(pi) {
+    var p = state.projects[pi], out = '<article class="project">';
+    if (EDIT) out += '<div class="cardtools">' + delBtn("projects." + pi) + "</div>";
+    out += fld("projects." + pi + ".title", "h3");
+    out += fld("projects." + pi + ".where", "p", "where");
+    out += paraList("projects." + pi + ".parasTop", p.parasTop);
+    out += figure(pi);
+    out += paraList("projects." + pi + ".parasBottom", p.parasBottom);
+    if (p.outcome || EDIT) out += fld("projects." + pi + ".outcome", "div", "outcome");
+    out += paraList("projects." + pi + ".parasEnd", p.parasEnd);
+    out += chips(pi);
+    return out + "</article>";
+  }
+
+  function methodCard(mi) {
+    var m = state.methods[mi], out = '<div class="skillcard">', i;
+    if (EDIT) out += '<div class="cardtools">' + delBtn("methods." + mi) + "</div>";
+    out += fld("methods." + mi + ".title", "h4");
+    out += "<ul>";
+    for (i = 0; i < m.items.length; i++) {
+      if (EDIT) out += '<li><span class="liwrap">' + fld("methods." + mi + ".items." + i, "span") + delBtn("methods." + mi + ".items." + i) + "</span></li>";
+      else out += fld("methods." + mi + ".items." + i, "li");
+    }
+    out += "</ul>";
+    if (EDIT) out += '<div class="tools">' + addBtn("methods." + mi + ".items", "+ item") + "</div>";
+    return out + "</div>";
+  }
+
+  function view() {
+    var h = "", i;
+
+    h += '<nav><div class="wrap">' + fld("brand", "span", "brand");
+    for (i = 0; i < state.nav.length; i++) {
+      h += '<a href="#' + esc(state.nav[i].toLowerCase()) + '">' + esc(state.nav[i]) + "</a>";
+    }
+    h += "</div></nav>";
+
+    h += '<header class="hero"><div class="wrap">';
+    h += fld("name", "h1");
+    h += fld("deck", "p", "deck");
+    h += fld("bio", "p", "bio");
+    h += '<div class="meta">';
+    h += '<a href="mailto:' + esc(state.email) + '">' + esc(state.email) + "</a>";
+    if (/^https:\/\//.test(state.linkedin)) h += '<a href="' + esc(state.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>';
+    if (/^https:\/\//.test(state.scholar || "")) h += '<a href="' + esc(state.scholar) + '" target="_blank" rel="noopener">Google Scholar</a>';
+    for (i = 0; i < state.pills.length; i++) {
+      if (EDIT) h += '<span class="pill" data-edit="pills.' + i + '" contenteditable="true">' + esc(state.pills[i]) + "</span>" + delBtn("pills." + i);
+      else h += '<span class="pill">' + esc(state.pills[i]) + "</span>";
+    }
+    if (EDIT) h += addBtn("pills", "+ pill");
+    h += "</div>";
+    if (EDIT) {
+      h += '<div class="tools">' + fld("email", "span") + fld("linkedin", "span") + fld("scholar", "span") + "</div>";
+    }
+    h += "</div></header>";
+
+    h += '<section id="research"><div class="wrap">';
+    h += fld("researchEyebrow", "p", "eyebrow") + fld("researchHeading", "h2");
+    for (i = 0; i < state.projects.length; i++) h += project(i);
+    if (EDIT) h += '<div class="tools">' + addBtn("projects", "+ project") + "</div>";
+    h += "</div></section>";
+
+    h += '<section id="methods"><div class="wrap">';
+    h += fld("methodsEyebrow", "p", "eyebrow") + fld("methodsHeading", "h2");
+    h += '<div class="skillgrid">';
+    for (i = 0; i < state.methods.length; i++) h += methodCard(i);
+    h += "</div>";
+    if (EDIT) h += '<div class="tools">' + addBtn("methods", "+ card") + "</div>";
+    h += "</div></section>";
+
+    h += '<section id="publications"><div class="wrap">';
+    h += fld("pubsEyebrow", "p", "eyebrow") + fld("pubsHeading", "h2");
+    h += '<ol class="pubs">';
+    for (i = 0; i < state.pubs.length; i++) {
+      if (EDIT) h += '<li><span class="liwrap">' + fld("pubs." + i, "span") + delBtn("pubs." + i) + "</span></li>";
+      else h += fld("pubs." + i, "li");
+    }
+    h += "</ol>";
+    if (EDIT) h += '<div class="tools">' + addBtn("pubs", "+ publication") + "</div>";
+    h += fld("pubsNote", "p", "note");
+    h += "</div></section>";
+
+    h += '<section id="contact"><div class="wrap">';
+    h += fld("contactEyebrow", "p", "eyebrow") + fld("contactHeading", "h2") + fld("contactPara", "p");
+    h += '<div class="meta"><span class="pill">' + esc(state.email) + "</span>";
+    if (/^https:\/\//.test(state.linkedin)) h += '<a href="' + esc(state.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>';
+    if (/^https:\/\//.test(state.scholar || "")) h += '<a href="' + esc(state.scholar) + '" target="_blank" rel="noopener">Google Scholar</a>';
+    h += "</div></div></section>";
+
+    h += '<footer><div class="wrap">' + fld("footerLeft", "p") + fld("footerRight", "p") + "</div></footer>";
+    return h;
+  }
+
+  function render() {
+    document.body.classList.toggle("ed", EDIT);
+    document.getElementById("app").innerHTML = view();
+    bar();
+  }
+
+  // ---------- toolbar ----------
+  function bar() {
+    var old = document.getElementById("bar"); if (old) old.remove();
+    var oldH = document.getElementById("hint"); if (oldH) oldH.remove();
+    if (!canWrite) return;
+    var d = document.createElement("div");
+    d.id = "bar";
+    d.innerHTML = EDIT
+      ? '<span id="status"></span><button type="button" id="cancel">Cancel</button><button type="button" id="save" class="primary">Save</button>'
+      : '<button type="button" id="edit">Edit page</button>';
+    document.body.appendChild(d);
+    if (EDIT) {
+      var hint = document.createElement("div");
+      hint.id = "hint";
+      hint.textContent = "Click any text to edit it. **bold**, *italic*, @@red@@. Each technique can carry an image shown on hover — use its “+ image” button. Save publishes a new version at the same link.";
+      document.body.appendChild(hint);
+    }
+  }
+
+  function status(msg) {
+    var s = document.getElementById("status");
+    if (s) s.textContent = msg || "";
+  }
+
+  function syncFromDOM() {
+    var nodes = document.querySelectorAll("#app [data-edit]"), i, el, v;
+    for (i = 0; i < nodes.length; i++) {
+      el = nodes[i];
+      v = el.innerText.replace(/ /g, " ").replace(/\s+$/, "").replace(/^\s+/, "");
+      setAt(state, el.getAttribute("data-edit"), v);
+    }
+  }
+
+  function blankFor(path) {
+    if (/\.chips$/.test(path)) return { t: "new technique" };
+    if (/\.items$/.test(path)) return "New item";
+    if (path === "pubs") return "Author A, @@Zhao T@@, Author B. Title of the paper. *Journal Name* 1, 1–10 (2027).";
+    if (path === "pills") return "New label";
+    if (path === "methods") return { title: "New section", items: ["First item"] };
+    if (path === "projects") return {
+      title: "New project", where: "Institution · lab · year",
+      parasTop: ["What the question was, and why it mattered."],
+      fig: null, caption: "", parasBottom: [], outcome: "", parasEnd: [], chips: ["!key technique"]
+    };
+    return "New text";
+  }
+
+  // ---------- publishing ----------
+  function buildDoc() {
+    var css = document.getElementById("page-style").textContent;
+    var js = document.getElementById("app-script").textContent;
+    var json = JSON.stringify(state, null, 1).replace(/</g, "\\u003c");
+    return "<!doctype html><html><head><meta charset=utf8>" +
+      '<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">' +
+      "<style>" + RESET + "</style></head><body>" +
+      HEADBITS +
+      '<style id="page-style">' + css + "</style>\n" +
+      '<div id="app"></div>\n' +
+      '<script type="application/json" id="page-state">' + json + "<\/script>\n" +
+      '<script id="app-script">' + js + "<\/script>\n" +
+      "</body></html>";
+  }
+
+  async function save() {
+    syncFromDOM();
+    status("Saving…");
+    var art = await window.claude.use("artifact");
+    if (!art) { status("Saving is not available in this view."); return; }
+    try {
+      await art.publish(buildDoc());
+      status("Saved.");
+    } catch (e) {
+      var code = e && e.code;
+      if (code === "conflict") status("Someone saved first — reloading to their version.");
+      else if (code === "not_granted" || code === "not_writer") status("You do not have edit access here.");
+      else status("Could not save. " + ((e && e.message) || ""));
+    }
+  }
+
+  async function uploadImage(pi) {
+    var assets = await window.claude.use("assets");
+    if (!assets) { status("Image upload is not available in this view."); return; }
+    var input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/png,image/jpeg,image/gif,image/webp,image/svg+xml";
+    input.onchange = async function () {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      syncFromDOM();
+      status("Uploading…");
+      try {
+        var res = await assets.upload(file);
+        var prev = state.projects[pi].fig;
+        state.projects[pi].fig = { type: "image", url: res.url, id: res.id, was: prev && prev.type === "diagram" ? prev.id : (prev && prev.was) || null };
+        render();
+        status("Image added — press Save to publish it.");
+      } catch (e) {
+        status("Upload failed. " + ((e && e.message) || ""));
+      }
+    };
+    input.click();
+  }
+
+  async function uploadChipImage(key) {
+    var a = key.split("."), pi = +a[0], ci = +a[1];
+    var assets = await window.claude.use("assets");
+    if (!assets) { status("Image upload is not available in this view."); return; }
+    var input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/png,image/jpeg,image/gif,image/webp,image/svg+xml";
+    input.onchange = async function () {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      syncFromDOM();
+      status("Uploading…");
+      try {
+        var res = await assets.upload(file);
+        state.projects[pi].chips[ci].img = res.url;
+        render();
+        status("Image added — press Save to publish it.");
+      } catch (e) {
+        status("Upload failed. " + ((e && e.message) || ""));
+      }
+    };
+    input.click();
+  }
+
+  // ---------- hover image popover ----------
+  var popTimer = null;
+  function popEl() {
+    var p = document.getElementById("pop");
+    if (!p) { p = document.createElement("div"); p.id = "pop"; document.body.appendChild(p); }
+    return p;
+  }
+  function placePop(p, el) {
+    var r = el.getBoundingClientRect(), pr = p.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight, gap = 10, top;
+    var left = r.left + r.width / 2 - pr.width / 2;
+    left = Math.max(8, Math.min(left, vw - pr.width - 8));
+    if (r.top - pr.height - gap >= 8) top = r.top - pr.height - gap;            // above the chip
+    else if (r.bottom + gap + pr.height <= vh - 8) top = r.bottom + gap;        // below it
+    else top = Math.max(8, (vh - pr.height) / 2);                               // too tall for either: center
+    p.style.left = Math.round(left) + "px";
+    p.style.top = Math.round(top) + "px";
+  }
+  function showPop(el) {
+    if (EDIT) return;
+    var url = el.getAttribute("data-img");
+    if (!url) return;
+    var p = popEl();
+    p.innerHTML = "";
+    var img = document.createElement("img");
+    img.alt = el.textContent;
+    img.addEventListener("load", function () { placePop(p, el); });
+    img.addEventListener("error", function () { hidePop(); });
+    img.src = url;
+    var cap = document.createElement("div");
+    cap.className = "cap";
+    cap.textContent = el.textContent;
+    p.appendChild(img);
+    p.appendChild(cap);
+    p.classList.add("on");
+    placePop(p, el);
+  }
+  function hidePop() {
+    var p = document.getElementById("pop");
+    if (p) p.classList.remove("on");
+  }
+  document.addEventListener("mouseover", function (ev) {
+    var el = ev.target.closest && ev.target.closest(".chip[data-img]");
+    if (!el) return;
+    clearTimeout(popTimer);
+    popTimer = setTimeout(function () { showPop(el); }, 90);
+  });
+  document.addEventListener("mouseout", function (ev) {
+    var el = ev.target.closest && ev.target.closest(".chip[data-img]");
+    if (!el) return;
+    clearTimeout(popTimer);
+    hidePop();
+  });
+  document.addEventListener("focusin", function (ev) {
+    var el = ev.target.closest && ev.target.closest(".chip[data-img]");
+    if (el) showPop(el);
+  });
+  document.addEventListener("focusout", hidePop);
+  window.addEventListener("scroll", hidePop, true);
+  window.addEventListener("resize", hidePop);
+
+  // ---------- events ----------
+  document.addEventListener("click", function (ev) {
+    var chip = ev.target.closest && ev.target.closest(".chip[data-img]");
+    if (chip && !EDIT) {
+      var p = document.getElementById("pop");
+      if (p && p.classList.contains("on")) hidePop(); else showPop(chip);
+      return;
+    }
+    var t = ev.target.closest ? ev.target.closest("button") : null;
+    if (!t) return;
+    if (t.id === "edit") { EDIT = true; render(); return; }
+    if (t.id === "cancel") { EDIT = false; state = JSON.parse(document.getElementById("page-state").textContent); render(); return; }
+    if (t.id === "save") { save(); return; }
+    if (t.hasAttribute("data-add")) {
+      var ap = t.getAttribute("data-add");
+      syncFromDOM();
+      getAt(state, ap).push(blankFor(ap));
+      render(); return;
+    }
+    if (t.hasAttribute("data-del")) {
+      syncFromDOM();
+      delAt(state, t.getAttribute("data-del"));
+      render(); return;
+    }
+    if (t.hasAttribute("data-img")) { uploadImage(+t.getAttribute("data-img")); return; }
+    if (t.hasAttribute("data-chipimg")) { uploadChipImage(t.getAttribute("data-chipimg")); return; }
+    if (t.hasAttribute("data-chipnoimg")) {
+      syncFromDOM();
+      var ck = t.getAttribute("data-chipnoimg").split(".");
+      delete state.projects[+ck[0]].chips[+ck[1]].img;
+      render(); return;
+    }
+    if (t.hasAttribute("data-nofig")) {
+      syncFromDOM();
+      state.projects[+t.getAttribute("data-nofig")].fig = null;
+      render(); return;
+    }
+    if (t.hasAttribute("data-diagram")) {
+      syncFromDOM();
+      var i2 = +t.getAttribute("data-diagram"), f = state.projects[i2].fig;
+      state.projects[i2].fig = { type: "diagram", id: (f && f.was) || "transitional" };
+      render(); return;
+    }
+  });
+
+  // plain-text paste, and no newlines in short fields
+  document.addEventListener("paste", function (ev) {
+    var el = ev.target;
+    if (!el || !el.getAttribute || !el.getAttribute("data-edit")) return;
+    ev.preventDefault();
+    var txt = (ev.clipboardData || window.clipboardData).getData("text").replace(/\s*\n\s*/g, " ");
+    document.execCommand("insertText", false, txt);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter") return;
+    var el = ev.target;
+    if (el && el.getAttribute && el.getAttribute("data-edit")) ev.preventDefault();
+  });
+
+  // ---------- boot ----------
+  render();
+
+  if (window.claude && window.claude.use) {
+    (async function () {
+      // The edit affordance appears whenever this view can reach the artifact
+      // namespace at all; publish() itself rejects for read-only viewers and
+      // that message is surfaced in the status pill.
+      var ok = false;
+      try { ok = !!(await window.claude.use("artifact")); } catch (e) { ok = false; }
+      if (!ok) return;
+      try {
+        var u = await window.claude.use("user");
+        if (u && (await u.canEdit()) === false) ok = false;
+      } catch (e) { /* unknown: keep the affordance */ }
+      if (!ok) return;
+      canWrite = true;
+      try { hasAssets = !!(await window.claude.use("assets")); } catch (e) { hasAssets = false; }
+      bar();
+    })();
+  }
+})();
+</script>
+
+</body>
+</html>
