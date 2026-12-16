@@ -151,8 +151,8 @@ body.ed .fig svg{opacity:.55}
   "Contact"
  ],
  "name": "Tianyu Zhao",
- "deck": "Alveolar epithelial cell state, tissue repair and lung tumorigenesis.",
- "bio": "Postdoctoral researcher in the **Attardi laboratory** at Stanford University School of Medicine. My work addresses how alveolar epithelial cell states govern tissue repair after lung injury, and how the same programs are engaged during lung tumorigenesis. Two arms run in parallel: alveolar regeneration following acute injury, and transitional cell behavior within Kras-driven lung adenocarcinoma. Earlier work at Peking University concerned innate immune regulation in ageing and nutrient sensing by mTORC1.",
+ "deck": "Alveolar epithelial cell states in lung repair and tumorigenesis",
+ "bio": "I am a postdoctoral researcher in the **Attardi laboratory** at Stanford University School of Medicine.  I study how p53 influences the fate of transitional alveolar epithelial cells after lung injury and in Kras-driven lung adenocarcinoma. At Peking University, I studied how macrophages contribute to chronic inflammation during aging and how amino acid availability regulates mTORC1 signaling.",
  "email": "tianyu.aa.zhao@gmail.com",
  "linkedin": "https://www.linkedin.com/in/tianyu-zhao-9170a8374/",
  "scholar": "https://scholar.google.com/citations?user=UL66VZAAAAAJ&hl=en",
@@ -161,11 +161,11 @@ body.ed .fig svg{opacity:.55}
  "researchHeading": "",
  "projects": [
   {
-   "title": "p53 control of alveolar transitional cell fate in injury repair and lung adenocarcinoma",
+   "title": "p53 and alveolar epithelial cell fate in lung repair and adenocarcinoma",
    "where": "Stanford University · Attardi Lab · 2024 to present",
    "parasTop": [
-    "Regeneration of the alveolar gas-exchange surface after injury requires AT2 cells to give rise to AT1 cells. The conversion proceeds through a transient, highly plastic intermediate marked by CLDN4, commonly termed the transitional cell state (Choi et al. 2020; Kobayashi et al. 2020; Strunz et al. 2020). The same state accumulates in pulmonary fibrosis and in lung adenocarcinoma, which makes the control of its exit a question about disease rather than about development alone.",
-    "The state has been difficult to interrogate directly: it is defined by transcriptional identity rather than by lineage, and it arises only transiently after injury. I generated a **Cldn4-CreER** driver that labels transitional cells as they emerge and, in the same animals, permits conditional deletion of a gene of interest restricted to that compartment."
+    "After lung injury, alveolar type 2 (AT2) cells can differentiate into alveolar type 1 (AT1) cells to restore the gas-exchange surface. During this process, cells pass through a transitional state characterized by CLDN4 expression. Related cell states have been described in pulmonary fibrosis and in lung adenocarcinomas. What determines whether these cells differentiate into AT1 cells or remain in a transitional state after injury?",
+    "Transitional cells are difficult to trace because they are defined by a transient gene expression pattern. I generated a **Cldn4-CreER** mouse line to label cells expressing Cldn4 during repair, trace their descendants, and conditionally delete a gene of interest in the labeled population."
    ],
    "fig": {
     "type": "image",
@@ -173,13 +173,13 @@ body.ed .fig svg{opacity:.55}
     "id": "assets/fig-transitional-cell-system.png",
     "was": "transitional"
    },
-   "caption": "Establishing a system to study p53 action in transitional cells.",
+   "caption": "A Cldn4-CreER mouse model for tracing transitional cells and studying p53 function during alveolar repair.",
    "parasBottom": [
-    "The system allows the cell-autonomous requirement for p53 to be tested directly. Tamoxifen administration timed to the emergence of transitional cells deletes p53 within that compartment alone. Outcomes are assessed by multiplex immunofluorescence and blinded histopathology at injury and resolution phases, and by single-cell RNA sequencing of FACS-purified lineage-traced epithelium together with surrounding microenvironmental cells. Sampling at two post-injury timepoints allows differentiation order to be established from real time rather than inferred computationally.",
-    "Because deletion is confined to the epithelium, the stromal and immune compartments retain wild-type p53. This permits the reciprocal question to be addressed: how a perturbation restricted to one compartment is transmitted to the surrounding tissue. Fibroblast subsets, collagen deposition and immune cell infiltration are examined across injury and resolution phases, with ligand–receptor analysis used to nominate candidate mediators.",
-    "A parallel arm examines the function of p53 in transitional cells during tumorigenesis. In a dual-recombinase model, Flp recombinase initiates Kras-G12D tumors and tamoxifen subsequently deletes p53 only in transitional cells arising within established lesions; CosMx spatial transcriptomic profiling is in preparation."
+    "I use conditional deletion of *Trp53* to test whether transitional cells require p53 to differentiate into AT1 cells. I compare the fates of lineage-labeled cells at two time points, one during the injury phase and one during resolution. Multiplex immunofluorescence and blinded histopathology characterize tissue repair. Single-cell RNA sequencing profiles the labeled epithelial cells and cells in the surrounding tissue.",
+    "I also ask whether loss of p53 in the labeled epithelial cells alters the surrounding tissue. I compare fibroblast populations, collagen deposition, and immune cell infiltration during injury and resolution. Ligand–receptor analysis identifies candidate signals that may mediate these changes.",
+    "In a parallel study, I investigate p53 function in transitional cells in Kras-driven lung adenocarcinoma. A dual-recombinase mouse model separates tumor initiation from subsequent deletion of *Trp53* in *Cldn4*-expressing cells in established lesions. I am preparing to profile these lesions using CosMx spatial transcriptomics."
    ],
-   "outcome": "**Significance.** Transitional cells accumulate in pulmonary fibrosis and in lung adenocarcinoma. Establishing whether exit from this state is governed cell-autonomously, and whether a perturbation confined to a small epithelial compartment is sufficient to remodel the surrounding tissue, would define a point of intervention earlier in disease than the fibrotic endpoint.",
+   "outcome": "**Significance.** By comparing lung repair with adenocarcinoma, I aim to determine whether p53 links the fate of transitional cells to changes in the surrounding tissue in both settings.",
    "parasEnd": [],
    "chips": [
     {
@@ -222,10 +222,10 @@ body.ed .fig svg{opacity:.55}
    ]
   },
   {
-   "title": "Macrophage ER stress as a driver of inflammaging",
+   "title": "Macrophage endoplasmic reticulum stress and age-associated inflammation",
    "where": "Peking University · Liu Lab · Molecular Cell, accepted Dec 2026",
    "parasTop": [
-    "Chronic low-grade inflammation is a defining feature of ageing, and intervention has generally been directed at individual elevated cytokines. We examined the upstream regulation instead. Macrophages from aged mice sustain constitutive activation of the ATF6 branch of the unfolded protein response, and ATF6 directly induces *Stat1* transcription. This connects the age-associated decline in protein folding capacity to interferon-stimulated gene expression and to the elevated cytokine output characteristic of inflammaging."
+    "Chronic low-grade inflammation is a hallmark of aging. We asked how stress in the endoplasmic reticulum (ER) contributes to this response in macrophages. In macrophages from aged mice, we found persistent activation of ATF6, a transcription factor involved in the unfolded protein response. ATF6 promoted *Stat1* transcription and increased the expression of interferon-stimulated genes."
    ],
    "fig": {
     "type": "image",
@@ -235,9 +235,9 @@ body.ed .fig svg{opacity:.55}
    },
    "caption": "",
    "parasBottom": [
-    "The axis was built up across levels. Re-analysis of murine and human single-cell datasets showed that ER stress and interferon-stimulated gene signatures rise together in aged myeloid cells. In primary macrophages, branch-selective inhibitors separated ATF6 from IRE1 and PERK, and promoter reporter assays placed ATF6 directly on *Stat1*. Electron microscopy of the ER, together with assays of global protein synthesis, secretory output and proteasome activity, documented the decline in proteostasis that sits upstream of the whole axis.",
-    "The consequences were then tested in the animal. Aged mice carry elevated cytokines in serum and peritoneal fluid, lose resilience to *Listeria monocytogenes* challenge, and decline in grip strength and rotarod performance. Macrophage depletion established that the phenotype tracks with the macrophage compartment rather than with the tissue at large.",
-    "Pharmacological ATF6 inhibition in aged mice reversed the inflammatory gene expression program, restored resilience to bacterial infection and improved physical function, identifying ATF6 as a tractable upstream node in ageing biology."
+    "In single-cell datasets from mice and humans, myeloid cells showed higher expression of both ER stress and interferon response genes with age. In primary macrophages, pharmacological studies implicated the ATF6 branch of the unfolded protein response. Reporter assays supported a role for ATF6 in activating the *Stat1* promoter. We also identified the impaired protein homeostasis as the driver of this axis in aged macrophages.",
+    "Compared with younger mice, aged mice had higher cytokine concentrations in serum and peritoneal fluid, poorer outcomes after *Listeria monocytogenes* infection, lower grip strength, and poorer rotarod performance. Macrophage depletion studies supported a contribution of macrophages to these age-associated changes.",
+    "In aged mice, pharmacological inhibition of ATF6 reduced inflammatory gene expression and improved infection outcomes and physical performance.  These findings implicate ATF6 signaling in age-associated inflammation in mice."
    ],
    "outcome": "",
    "parasEnd": [],
@@ -277,11 +277,11 @@ body.ed .fig svg{opacity:.55}
    ]
   },
   {
-   "title": "VWCE regulation of amino-acid sensing by mTORC1",
+   "title": "How VWCE regulates mTORC1 signaling in response to amino acid availability",
    "where": "Peking University · Liu lab · Nature Communications, 2023",
    "parasTop": [
-    "mTORC1 integrates nutrient availability to set the balance between anabolic growth and catabolism, and its dysregulation underlies metabolic disease, neurodegeneration, ageing and cancer. Amino acids signal through the Rag GTPases, which recruit mTORC1 to the lysosomal surface. Several complexes converge on this node — GATOR1 as the GAP for RagA/B, GATOR2 as its upstream inhibitor, and KICSTOR as the lysosomal anchor that positions GATOR1 — but how those complexes are themselves regulated had been largely unaddressed.",
-    "I approached the question from the interactome. Beginning with proteins reported to associate with known mTORC1 regulators, an RNAi screen identified VWCE, a previously uncharacterized protein, as a regulator of amino-acid-dependent mTORC1 signaling: cells lacking VWCE sustain mTORC1 activity even when amino acids are withdrawn."
+    "The mechanistic target of rapamycin complex 1 (mTORC1) regulates cell growth in response to nutrient availability, and its dysregulation underlies metabolic disease, neurodegeneration, ageing and cancer. Amino acids signal through the Rag GTPases, which recruit mTORC1 to the lysosomal surface. Several complexes converge on this node — GATOR1 as the GAP for RagA/B, GATOR2 as its upstream inhibitor, and KICSTOR as the lysosomal anchor that positions GATOR1 — but how those complexes are themselves regulated had been largely unaddressed.",
+    "I examined proteins reported to interact with known regulators of mTORC1. An RNA interference screen identified VWCE as a negative regulator of mTORC1 signaling. After amino acid withdrawal, mTORC1 activity remained higher in cells with reduced VWCE expression than in control cells."
    ],
    "fig": {
     "type": "image",
@@ -291,8 +291,8 @@ body.ed .fig svg{opacity:.55}
    },
    "caption": "",
    "parasBottom": [
-    "Biochemical analysis placed VWCE on the KICSTOR complex. In its absence, KICSTOR recruits GATOR1 to the lysosome inefficiently, so the GAP that should switch off RagA/B is not delivered and mTORC1 fails to inactivate fully under amino acid withdrawal. The regulation therefore acts on the anchoring step rather than on the GTPases themselves, which adds a layer to how the KICSTOR–GATOR1 module is controlled.",
-    "Bioinformatic analysis and nude-mouse xenograft experiments indicated that VWCE acts as a candidate tumor suppressor in human prostate cancer, where its expression is reduced — which makes the regulator itself a possible therapeutic target."
+    "We found that VWCE interacts with KICSTOR and promotes the recruitment of GATOR1 to lysosomes. When VWCE levels were reduced, less GATOR1 localized to lysosomes, and amino acid withdrawal no longer fully suppressed mTORC1 activity.",
+    "VWCE expression was lower in human prostate cancer samples than in nonmalignant prostate tissue. In mice, prostate cancer xenografts overexpressing VWCE grew more slowly than control xenografts. These findings support a tumor-suppressive role for VWCE in this model."
    ],
    "outcome": "",
    "parasEnd": [],
@@ -347,10 +347,11 @@ body.ed .fig svg{opacity:.55}
   },
   {
    "title": "Comparative immunology in aquatic animals",
-   "where": "East China Normal University · Yang lab · 2015 to 2019",
+   "where": "East China Normal University · Yang lab · 2017 to 2019",
    "parasTop": [
-    "My undergraduate thesis asked how far back the components of adaptive immunity reach. Variable lymphocyte receptors (VLRs) define the alternative adaptive immune system of jawless vertebrates. I identified eight VLR-like proteins in the sea cucumber *Apostichopus japonicus*, found them divergent in sequence yet structurally close to the lamprey and hagfish receptors, and characterized two: both bind a broad range of microbes and respond to bacterial challenge, and one marks a lymphocyte-like coelomocyte population.",
-    "Alongside this I worked on pattern recognition in invertebrates and on lymphocyte signaling in teleost fish — a galactoside-binding lectin and a peptidoglycan-recognition protein in the razor clam *Solen grandis*, a scavenger receptor acting as a Toll-like receptor co-receptor in *Octopus ocellatus*, and the control of lymphocyte activation in Nile tilapia by c-Raf, H-Ras, IκBα–NF-κB and the S6K1–S6 axis. Seven peer-reviewed publications, one as first author."
+    "I studied comparative immunology in aquatic animals, including innate immune recognition in invertebrates and adaptive immune regulation in teleost fish.",
+    "For my undergraduate thesis, I investigated whether the sea cucumber *Apostichopus japonicus* produces proteins resembling the variable lymphocyte receptors (VLRs) of jawless vertebrates. I identified eight VLR-like proteins whose predicted structures resembled those of lamprey and hagfish VLRs despite substantial sequence divergence. I characterized two of these proteins. Both bound a range of microbes and showed responses to bacterial challenge. One also marked a population of lymphocyte-like coelomocytes.",
+    "I also studied how a galactoside-binding lectin and a peptidoglycan recognition protein mediate microbial recognition in the razor clam *Solen grandis*. In *Octopus ocellatus*, I investigated how a scavenger receptor functions as a co-receptor for a Toll-like receptor. In Nile tilapia, I investigated how c-Raf, H-Ras, IκBα–NF-κB, and S6K1–S6 signaling regulate lymphocyte activation. I contributed to seven peer-reviewed publications from these projects, including one as first author."
    ],
    "fig": {
     "type": "image",
@@ -394,7 +395,7 @@ body.ed .fig svg{opacity:.55}
    ]
   }
  ],
- "methodsEyebrow": "METHODS",
+ "methodsEyebrow": "",
  "methodsHeading": "Experimental and analytical methods",
  "methods": [
   {
@@ -473,7 +474,7 @@ body.ed .fig svg{opacity:.55}
  "pubsNote": "",
  "contactEyebrow": "",
  "contactHeading": "Contact",
- "contactPara": "I am seeking a research scientist position in which mechanistic lung and inflammation biology is applied to therapeutic target discovery, with access to the modalities and translational infrastructure required to test candidate interventions.",
+ "contactPara": "I am seeking a research scientist position where I can apply my work on lung repair and immune signaling to identify therapeutic targets and evaluate potential treatments for pulmonary and inflammatory diseases.",
  "footerLeft": "Tianyu Zhao, PhD · Palo Alto, California",
  "footerRight": "Schematics drawn for this page."
 }</script>
